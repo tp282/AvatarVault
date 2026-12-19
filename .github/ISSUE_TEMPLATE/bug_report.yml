@@ -12,8 +12,8 @@ body:
     id: version
     attributes:
       label: 版本
-      description: 桌面端 / 手机端版本号，例如 0.3.0 / 0.2.8
-      placeholder: "0.3.0"
+      description: 桌面端 / 手机端版本号，例如 0.4.0
+      placeholder: "0.4.0"
     validations:
       required: true
   - type: input
