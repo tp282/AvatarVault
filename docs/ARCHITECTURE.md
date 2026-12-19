@@ -2,7 +2,17 @@
 
 > 目的：记录模块、数据格式、IPC、两端构建、已知限制和版本历史，方便新贡献者继续开发。
 > 配套：`README.md`（快速开始）、`docs/BUILD.md`（桌面构建）、`docs/MOBILE.md`（手机端构建）、`SECURITY.md`。
-> 最后更新：0.3.0（PC）/ 0.2.8（手机）
+> 最后更新：0.4.0（PC）/ 0.4.0（手机）
+
+---
+
+## 0.4.0 类目规则变更（先读这一节）
+
+- **导入素材不再自动匹配类目**：桌面端 `lib/ingest.js` 和手机端 `mobile/assets/app/app.js` 入库时
+  一律写入 `category: "other"`（未分类）、`categorySource: "default"`，由用户在界面里手动改。
+- `lib/classify.js` 的 `classify()` 固定返回 `other`（关键词 RULES 仅保留备查，不要重新启用）。
+- 整库备份导入（`lib/portable.js`）不受影响：已有条目保留备份里的类目，不会被打回「未分类」。
+- 库格式、IPC、备份格式均无变化，0.4.0 可直接读写 0.3.0 及更早的库。
 
 ---
 
@@ -54,7 +64,7 @@ AvatarVault/
 ├── lib/
 │   ├── store.js            # index.json 读写、类目规范化、条目结构（DEFAULT_CATEGORIES 在这）
 │   ├── ingest.js           # 入库：hash → id、解析包、提预览图、分类
-│   ├── classify.js         # 类目识别规则（两端同一套 RULES）
+│   ├── classify.js         # 类目识别规则（0.4.0 起停用，classify() 固定返回 other）
 │   ├── unitypackage.js     # .unitypackage 流式解析（gunzip + tar）
 │   ├── zip.js / zipwrite.js# zip 读/写
 │   ├── tar.js / png.js     # tar 解析、PNG 处理
@@ -154,9 +164,10 @@ AvatarVault/
 - 导入兼容：zip 根目录 / 套 1~3 层文件夹、ZIP64（大库）、`./` 前缀；解压时按 Windows
   规则清洗非法文件名（`? * " < > |` 等），并把示意图文件名映射到清洗后的名字。
 
-**分类规则**：`lib/classify.js` 的 RULES 关键词打分，`.mat` 占比 > 0.6 加 8 分，
-最高分 ≥ 2 才归类，否则 `other`。key 固定为 `base/cloth/makeup/prop/material/other`，
-自定义类目只能靠用户手动指定（自动分类永远落在上述六个里）。
+**分类规则（0.4.0 起）**：导入素材不做任何自动匹配，一律归入默认的「未分类」(`other`)。
+`lib/classify.js` 的 `classify()` 固定返回 `other`，旧的关键词 RULES 仅保留备查；
+用户可在详情里手动改类目或在侧栏新建自定义类目。默认 key 仍为
+`base/cloth/makeup/prop/material/other`。
 
 ---
 
@@ -248,6 +259,8 @@ AV_LIB_ROOT=/tmp/demo xvfb-run -a electron .   # 需自己加 AV_SHOT 支持或�
 | 0.2.6 | 类目可排序（拖动 + 上移/下移；手机长按菜单）；打包清理：PC 包只附最新手机端 APK，旧包不再混入 |
 | 0.2.7（PC） | 堆叠（同类目多选右键、点击展开/收起）；合并为 ZIP 合集卡（原卡隐藏可还原）；PC-only |
 | 0.2.8（PC） | 堆叠改为按库目录持久保存（程序配置，不写 index.json）；解散才消失 |
+| 0.3.0 | 虚拟滚动、多档 WebP 缩略图、常驻索引 + 追加日志 + 原子快照、worker 线程池、批量整理、增量 IPC |
+| 0.4.0 | 导入素材禁止自动匹配类目，一律进入默认「未分类」；手机端升至 0.4.0 |
 
 ---
 

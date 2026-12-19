@@ -83,7 +83,7 @@ lib/unitypackage.js  .unitypackage 解析（gz+tar / pathname / preview / 贴图
 lib/zip.js           zip 中央目录解析、单条目解压、备份识别
 lib/zipwrite.js      store 模式 zip 写入（整库打包导出）
 lib/png.js           PNG / JPEG 文件头尺寸解析（估显存）
-lib/classify.js      类目关键词打分
+lib/classify.js      类目规则（0.4.0 起停用，导入固定未分类）
 lib/ingest.js        入库编排：哈希 → 解析 → 落盘 → 统计 → 建条目
 lib/store.js         index.json 原子读写
 lib/vault.js         常驻索引 / 追加日志 / 原子快照
@@ -105,7 +105,8 @@ assets/              icon.png / icon.ico / drag-icon.png
 ## 7. 自测脚本
 
 ```powershell
-npm test                   # 0.3.0 数据层 / 缩略图 / 日志 / 备份兼容回归
+npm test                   # 0.4.0 默认未分类 + 0.3.0 数据层 / 缩略图 / 日志 / 备份兼容回归
+npm run test:040           # 导入素材禁止自动匹配类目回归
 npm run test:ingest        # 造 .unitypackage / .zip / 文件夹，跑完整入库链路
 npm run test:portable      # 整库导出 → 解包 → 导入到空库，验证路径重写
 npm run test:mobile-import # 手机 stats.vramMB=0 的备份导入回归
