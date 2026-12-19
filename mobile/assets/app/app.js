@@ -66,26 +66,10 @@ const RULES = [
     'shader preset'] },
 ];
 
-function classify(pathnames, fallbackName) {
-  const blob = (pathnames.join('\n') + '\n' + (fallbackName || '')).toLowerCase();
-  if (!blob.trim()) return 'other';
-  const scores = {};
-  for (const rule of RULES) {
-    let score = 0;
-    for (const w of rule.words) {
-      let idx = 0;
-      let hits = 0;
-      const needle = w.toLowerCase();
-      while ((idx = blob.indexOf(needle, idx)) !== -1 && hits < 40) { score++; hits++; idx += needle.length; }
-    }
-    scores[rule.key] = score;
-  }
-  const matCount = pathnames.filter((p) => p.toLowerCase().endsWith('.mat')).length;
-  if (pathnames.length && matCount / pathnames.length > 0.6) scores.material += 8;
-  let best = 'other';
-  let bestScore = 0;
-  for (const k in scores) if (scores[k] > bestScore) { bestScore = scores[k]; best = k; }
-  return bestScore >= 2 ? best : 'other';
+// 0.4.0 起：导入素材不再自动匹配类目，一律归入「未分类」（other），由用户手动改。
+// RULES / classify 仅保留备查，不要在入库链路里调用。
+function classify() {
+  return 'other';
 }
 
 /* ================= 包解析 ================= */
@@ -264,7 +248,7 @@ window.onAssetsPicked = async function (list) {
       parsed = null;
     }
     const stats = parsed ? parsed.stats : { assetCount: 0, materials: 0, fbx: 0, textures: 0, prefabs: 0, animations: 0, vramMB: 0 };
-    const category = parsed ? classify(parsed.names, cleanName(meta.name)) : 'other';
+    const category = 'other'; // 0.4.0：导入一律未分类，不自动匹配
     const entry = {
       id: meta.id,
       hash: '',
@@ -283,7 +267,7 @@ window.onAssetsPicked = async function (list) {
       notes: '',
       addedAt: Date.now(),
       lastUsed: 0,
-      categorySource: 'auto',
+      categorySource: 'default',
     };
     state.index.items.unshift(entry);
     saveIndex();
