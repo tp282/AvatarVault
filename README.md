@@ -4,7 +4,7 @@ A local-first asset library for VRChat modding assets. Collect `.unitypackage` /
 
 AvatarVault is a standalone desktop tool, not a Unity editor plugin. It only manages the library; rigging, material migration, and performance checks still belong in Unity. The desktop app is built with Electron; the mobile app uses native Java + the system WebView and shares the same library format.
 
-> **Status:** desktop `0.3.0`, mobile `0.2.8`. Windows builds are unsigned, so SmartScreen may warn on first launch.
+> **Status:** desktop `0.4.0`, mobile `0.4.0`. Windows builds are unsigned, so SmartScreen may warn on first launch.
 
 > **Built with AI assistance:** AvatarVault was developed with an AI coding agent. Architecture, implementation, tests, and documentation were drafted with AI assistance and reviewed/validated by the maintainer. The project does not claim that every line was written by a human; see [AI-assisted development](#ai-assisted-development).
 
@@ -23,7 +23,7 @@ The app is local-first: the vault, index, thumbnails, tags, notes and covers sta
 
 - **Ingest:** drag `.unitypackage`, `.zip`, individual files or folders; content deduplication; original copy + thumbnail cache.
 - **Parse:** built-in streaming tar.gz and ZIP central-directory readers; no Unity dependency.
-- **Classify:** path-keyword scoring, editable categories.
+- **Classify:** imported assets always start in the default “未分类 / Uncategorized” category — no automatic keyword matching; set categories manually.
 - **Stats:** asset/material/texture/prefab counts, estimated VRAM from PNG-JPEG headers, size.
 - **Browse:** virtual-scrolling thumbnail wall, category sidebar, favourites, tags, search; comfortable/compact/list density.
 - **Batch:** Shift range select, Ctrl+A, Delete/Backspace; batch category/tag/delete actions (0.3.0).
@@ -83,7 +83,7 @@ Never commit a real vault (`index.json`, `orig/`, `prev/`, `exports/`) to a repo
 ## Tests
 
 ```bash
-npm test                    # 0.3.0 data layer / thumbnails / journal / backup compatibility
+npm test                    # 0.4.0 ingest default category + 0.3.0 data layer / thumbnails / journal / backup compatibility
 npm run test:ingest
 npm run test:portable
 npm run test:mobile-import
@@ -123,7 +123,7 @@ AvatarVault 是一个**本地优先的 VRChat 改模素材库**。它把散落�
 
 它只负责「库」，不负责「装配」：骨骼重绑、材质迁移、性能校验这些仍然需要 Unity 编辑器插件。桌面端使用 Electron，手机端使用原生 Java + 系统 WebView，两端共用同一套库格式。
 
-> 当前版本：桌面端 `0.3.0`，手机端 `0.2.8`。Windows 安装包未签名，首次运行可能触发 SmartScreen 提示。
+> 当前版本：桌面端 `0.4.0`，手机端 `0.4.0`。Windows 安装包未签名，首次运行可能触发 SmartScreen 提示。
 
 > **开发说明：本项目是在 AI 编程助手参与下完成的。** 产品需求、验收标准和最终发布由维护者确定；架构、代码、测试与文档由 AI 起草/实现，维护者负责审阅、运行验证和发布决策。项目不声称每一行代码都由人工从零编写，详见下文「开发方式」。
 
@@ -144,7 +144,7 @@ VRChat 改模素材常常散落在下载目录、网盘和旧文件夹里。导�
 |---|---|
 | 入库 | 拖 `.unitypackage` / `.zip` / 散文件 / 文件夹；SHA-256 内容去重；原件副本 + 缩略图缓存 |
 | 解析 | 自带流式 tar.gz 与 zip 中央目录解析器，纯 Node 实现，不依赖 Unity |
-| 识别 | 按包内路径关键词给类目打分，可手动改 |
+| 识别 | 导入一律进入默认「未分类」，不自动匹配类目；在详情里手动指定类目 |
 | 统计 | 资产数 / 材质 / 贴图 / Prefab / 预估显存（读 PNG-JPEG 文件头）/ 体积 |
 | 浏览 | 虚拟滚动缩略图墙、类目侧栏、收藏、标签、搜索；大图 / 紧凑 / 列表三档 |
 | 批量 | Shift 连选 / Ctrl+A / Delete；右键批量改类目、加标签、删除（0.3.0） |
@@ -204,7 +204,7 @@ npm run pack:win-icon
 ## 测试
 
 ```bash
-npm test                    # 0.3.0 数据层 / 缩略图 / 日志 / 备份兼容回归
+npm test                    # 0.4.0 导入默认类目 + 0.3.0 数据层 / 缩略图 / 日志 / 备份兼容回归
 npm run test:ingest
 npm run test:portable
 npm run test:mobile-import

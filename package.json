@@ -1,7 +1,7 @@
 {
   "name": "avatarvault",
   "productName": "AvatarVault",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "description": "Local-first VRChat mod asset library with native Unity drag-out. 本地优先的 VRChat 改模素材库。",
   "main": "main.js",
   "scripts": {
@@ -17,7 +17,8 @@
     "test:bundle": "node scripts/test-bundle.js",
     "test:stack": "node scripts/test-stacks.js",
     "test:030": "node scripts/test-030.js",
-    "test": "npm run test:030"
+    "test": "npm run test:030 && npm run test:040",
+    "test:040": "node scripts/test-040.js"
   },
   "author": "AvatarVault contributors",
   "license": "MIT",

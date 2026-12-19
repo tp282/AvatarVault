@@ -15,6 +15,7 @@
 
 - 库格式固定为 `<库根>/index.json + orig/<id>/ + prev/<id>/`。
 - 普通素材的 `storedPath` 必须是**相对库根**的路径；`originPath` 只对 `refOnly` 文件夹引用有意义，换机器会标缺失。
+- **导入素材一律「未分类」（0.4.0 起）**：`lib/ingest.js` 与手机端 `app.js` 入库固定写 `category: "other"`、`categorySource: "default"`，禁止恢复自动关键词匹配类目（`lib/classify.js` 的 `classify()` 固定返回 `other`）。整库备份导入保留备份里的类目，不受此限。
 - 0.3.0 起 `index.json` 由 `lib/vault.js` 的内存索引 + `.avatarvault/journal.ndjson` + 原子快照维护；不要绕过 `vault.record()` 直接 `saveIndex()`（批量导入和测试脚本除外）。
 - 入库按 SHA-256 去重；导入备份按 `id` 去重，只增不覆盖（重复导入可以补统计，但不要覆盖用户字段）。
 - `stats` 以 PC 解析结果为准：`.unitypackage` / `.zip` 导入后重新解析；补算过写 `statsRepaired`。不要改回“直接沿用手机端 stats”。
@@ -32,7 +33,8 @@ npm ci
 npm start
 npm run seed-demo
 
-npm test
+npm test            # = test:030 + test:040
+npm run test:040    # 导入默认未分类回归
 npm run test:ingest
 npm run test:portable
 npm run test:mobile-import
@@ -54,7 +56,7 @@ node scripts/test-booth.js
 
 ## 当前状态
 
-- 桌面端：`0.3.0`
-- 手机端：`0.2.8`
+- 桌面端：`0.4.0`
+- 手机端：`0.4.0`
 - 源码不包含 `node_modules`、`dist`、`_demo-library`、用户素材库或签名密钥；用 `npm ci` 恢复依赖。
 - 0.3.0 新增 `.avatarvault/`（日志/快照序号）与 `userData/thumb-cache/`，都不属于库格式，不要打进整库备份。
