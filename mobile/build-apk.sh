@@ -10,8 +10,8 @@ PROJ=$(cd "$(dirname "$0")/.." && pwd)
 OUT=${OUT_DIR:-$PROJ/build/apk}
 KEYSTORE=${AV_KEYSTORE_PATH:-$PROJ/build/avatarvault.keystore}
 KS_ALIAS=${AV_KEYSTORE_ALIAS:-avatarvault}
-VER=${AV_VERSION:-0.2.8}
-VER_CODE=${AV_VERSION_CODE:-6}
+VER=${AV_VERSION:-0.4.0}
+VER_CODE=${AV_VERSION_CODE:-7}
 
 export PATH=$JDK/bin:$PATH
 
